@@ -1,0 +1,10 @@
+data/
+*.parquet
+!tests/fixtures/*.parquet
+*.log
+.env
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+drain3_state.bin
