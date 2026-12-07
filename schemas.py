@@ -78,12 +78,52 @@ ANOMALIES = pa.schema([
     ("evidence_line_nos", pa.list_(pa.int64())),
 ])
 
+INCIDENTS = pa.schema([
+    ("incident_id", pa.string()),
+    ("source", pa.string()),
+    ("start_ts", pa.timestamp("ms")),
+    ("end_ts", pa.timestamp("ms")),
+    ("root_cause_service", pa.string()),  # nullable
+    ("affected_services", pa.list_(pa.string())),
+    ("instance_ids", pa.list_(pa.string())),
+    ("anomaly_ids", pa.list_(pa.string())),
+    ("severity", pa.string()),            # high / medium / low
+    ("max_score", pa.float64()),
+    ("evidence_line_nos", pa.list_(pa.int64())),
+])
+
+PREDICTIONS = pa.schema([
+    ("prediction_id", pa.string()),
+    ("source", pa.string()),
+    ("ts", pa.timestamp("ms")),
+    ("service", pa.string()),
+    ("risk_level", pa.string()),          # high / medium / low
+    ("risk_score", pa.float64()),         # 0.0 to 1.0
+    ("horizon_min", pa.int64()),          # lookahead window (e.g. 15)
+    ("top_features", pa.list_(pa.string())),
+    ("evidence_line_nos", pa.list_(pa.int64())),
+])
+
+ADVISORIES = pa.schema([
+    ("incident_id", pa.string()),
+    ("source", pa.string()),
+    ("severity", pa.string()),
+    ("root_cause_service", pa.string()),  # nullable
+    ("summary", pa.string()),
+    ("recommended_actions", pa.list_(pa.string())),
+    ("cited_line_nos", pa.list_(pa.int64())),
+    ("grounded", pa.bool_()),
+])
+
 SCHEMAS = {
     "events": EVENTS,
     "templates": TEMPLATES,
     "instances": INSTANCES,
     "windows": WINDOWS,
     "anomalies": ANOMALIES,
+    "incidents": INCIDENTS,
+    "predictions": PREDICTIONS,
+    "advisories": ADVISORIES,
 }
 
 

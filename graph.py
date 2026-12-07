@@ -1,4 +1,4 @@
-"""Runs the LogPulse agents in order: Parser -> Anomaly (Day 1).
+"""Runs the LogPulse agents in order: Parser -> Anomaly -> Correlation -> Predictor -> Advisor.
 
     python graph.py --input data/raw --out data/processed
 """
@@ -7,8 +7,11 @@ from pathlib import Path
 
 from langgraph.graph import END, StateGraph
 
+from agents.advisor.agent import run as advisor_node
 from agents.anomaly.agent import run as anomaly_node
+from agents.correlation.agent import run as correlation_node
 from agents.parser.agent import run as parser_node
+from agents.predictor.agent import run as predictor_node
 from state import PipelineState
 
 
@@ -16,9 +19,15 @@ def build_graph():
     g = StateGraph(PipelineState)
     g.add_node("parser", parser_node)
     g.add_node("anomaly", anomaly_node)
+    g.add_node("correlation", correlation_node)
+    g.add_node("predictor", predictor_node)
+    g.add_node("advisor", advisor_node)
     g.set_entry_point("parser")
     g.add_edge("parser", "anomaly")
-    g.add_edge("anomaly", END)
+    g.add_edge("anomaly", "correlation")
+    g.add_edge("correlation", "predictor")
+    g.add_edge("predictor", "advisor")
+    g.add_edge("advisor", END)
     return g.compile()
 
 
