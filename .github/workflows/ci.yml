@@ -1,0 +1,62 @@
+name: LogPulse CI & Artifacts
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-artifacts:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit and integration tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Generate pipeline & walkthrough artifacts
+        run: |
+          python -m tests.make_fixtures
+          python - <<'PY'
+          from pathlib import Path
+          raw = Path("artifacts/raw")
+          raw.mkdir(parents=True, exist_ok=True)
+          failed = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+          (raw / "anomaly_labels.txt").write_text(failed + "\n")
+          def rec(minute, inst, msg):
+              return (
+                  f"nova-api.log.1 2017-05-16 00:{minute:02d}:00.000 123 INFO nova.api "
+                  f"[req-bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb] [instance: {inst}] {msg}\n"
+              )
+          (raw / "openstack_normal1.log").write_text(
+              "".join(rec(i, f"{i+1:08x}-0000-0000-0000-000000000000", "spawn complete") for i in range(12))
+          )
+          (raw / "openstack_normal2.log").write_text(
+              rec(0, "cccccccc-cccc-cccc-cccc-cccccccccccc", "spawn complete")
+          )
+          (raw / "openstack_abnormal.log").write_text(
+              rec(0, failed, "fatal exception timeout status: 500 time: 2.5")
+          )
+          PY
+          python graph.py --input artifacts/raw --out artifacts/processed --print | tee artifacts/pipeline-summary.txt
+          python inspect_pipeline.py --results artifacts/processed --raw-dir artifacts/raw --out artifacts/walkthrough
+          cp -r tests/fixtures artifacts/fixtures
+
+      - name: Upload GitHub Actions artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: logpulse-outputs-${{ github.run_number }}
+          path: artifacts/
+          retention-days: 14
