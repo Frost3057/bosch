@@ -1,0 +1,177 @@
+{
+  "table": [
+    {
+      "detector": "iforest",
+      "caught_of_4": 4,
+      "false_alarms_abnormal": 15,
+      "precision": 0.21,
+      "flagged_normal2_vms": 86,
+      "normal2_alert_rate": 0.065,
+      "alert_vs_vm_ready_s": -22.8
+    },
+    {
+      "detector": "ref_phase_timing",
+      "caught_of_4": 4,
+      "false_alarms_abnormal": 1,
+      "precision": 0.8,
+      "flagged_normal2_vms": 0,
+      "normal2_alert_rate": 0.0,
+      "alert_vs_vm_ready_s": 20.0
+    },
+    {
+      "detector": "ref_error_lines",
+      "caught_of_4": 0,
+      "false_alarms_abnormal": 0,
+      "precision": NaN,
+      "flagged_normal2_vms": 0,
+      "normal2_alert_rate": 0.0,
+      "alert_vs_vm_ready_s": NaN
+    }
+  ],
+  "original_score": {
+    "flagged_abnormal": 19,
+    "failed_instances": 4,
+    "true_positives": 4,
+    "precision": 0.21052631578947367,
+    "recall": 1.0,
+    "false_alarms_normal2": 90,
+    "normal2_instance_alerts": 86,
+    "normal2_window_alerts": 4,
+    "normal2_instances": 1315,
+    "normal2_instance_alert_rate": 0.06539923954372624,
+    "labeled_instances_without_session": []
+  },
+  "fp_reasons": {
+    "logged 24 or 26 lines instead of the usual 25 (one routine line more/less)": 89,
+    "same line count as normal - other template mix": 6,
+    "session cut off at the start/end of the file": 3,
+    "logged a clearly different number of lines": 3
+  },
+  "parser": {
+    "tag_sanity": {
+      "tagged_error": 2088,
+      "really_error_level": 12,
+      "info_or_warning_tagged_error": 2076,
+      "share_not_really_errors": 0.994,
+      "per_source_tagged_error": {
+        "abnormal": 197,
+        "normal1": 561,
+        "normal2": 1330
+      },
+      "per_source_real_errors": {
+        "normal1": 3,
+        "normal2": 9
+      },
+      "top_mis_tagged_templates": [
+        {
+          "template_id": 23,
+          "lines": 2064,
+          "template": "HTTP exception thrown: No instances found for any event"
+        },
+        {
+          "template_id": 37,
+          "lines": 12,
+          "template": "couldn't obtain the vcpu count from domain id: <UUID>, exception: Requested operation is not valid: cpu affinity is not supported"
+        }
+      ]
+    },
+    "merged": [
+      {
+        "template_id": 2,
+        "template": "[instance: <UUID>] VM <*> (Lifecycle Event)",
+        "different_events_merged": [
+          "Started",
+          "Stopped",
+          "Paused",
+          "Resumed"
+        ]
+      },
+      {
+        "template_id": 8,
+        "template": "[instance: <UUID>] Instance <*> successfully.",
+        "different_events_merged": [
+          "spawned",
+          "destroyed"
+        ]
+      }
+    ],
+    "grouping": {
+      "lines": 2000,
+      "true_templates": 43,
+      "our_templates": 36,
+      "grouping_accuracy": 0.372,
+      "merged_examples": [
+        {
+          "our_template": 1,
+          "lines": 809,
+          "true_templates_merged": [
+            "<*> \"GET <*>\" status: <*> len: <*> time: <*>.<*>",
+            "<*> \"POST <*>\" status: <*> len: <*> time: <*>.<*>",
+            "<*> \"DELETE <*>\" status: <*> len: <*> time: <*>.<*>"
+          ]
+        },
+        {
+          "our_template": 2,
+          "lines": 109,
+          "true_templates_merged": [
+            "[instance: <*>] VM Started (Lifecycle Event)",
+            "[instance: <*>] VM Paused (Lifecycle Event)",
+            "[instance: <*>] VM Resumed (Lifecycle Event)",
+            "[instance: <*>] VM Stopped (Lifecycle Event)"
+          ]
+        },
+        {
+          "our_template": 8,
+          "lines": 44,
+          "true_templates_merged": [
+            "[instance: <*>] Instance spawned successfully.",
+            "[instance: <*>] Instance destroyed successfully."
+          ]
+        },
+        {
+          "our_template": 9,
+          "lines": 43,
+          "true_templates_merged": [
+            "[instance: <*>] Took <*>.<*> seconds to spawn the instance on the hype",
+            "[instance: <*>] Took <*>.<*> seconds to destroy the instance on the hy"
+          ]
+        },
+        {
+          "our_template": 28,
+          "lines": 42,
+          "true_templates_merged": [
+            "[instance: <*>] disk limit not specified, defaulting to unlimited",
+            "[instance: <*>] vcpu limit not specified, defaulting to unlimited"
+          ]
+        }
+      ]
+    }
+  },
+  "reference_limits": {
+    "claim": {
+      "median": 0.04,
+      "max": 0.17,
+      "limit": 2.17
+    },
+    "prepare": {
+      "median": 0.58,
+      "max": 0.99,
+      "limit": 2.99
+    },
+    "boot": {
+      "median": 13.07,
+      "max": 15.3,
+      "limit": 18.36
+    },
+    "network": {
+      "median": 6.66,
+      "max": 7.86,
+      "limit": 9.86
+    },
+    "teardown": {
+      "median": 0.22,
+      "max": 0.41,
+      "limit": 2.42
+    }
+  }
+}
