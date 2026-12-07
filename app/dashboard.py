@@ -83,3 +83,28 @@ if templates_path:
     order = st.selectbox("Order templates by", ["Most frequent", "Rarest", "Newest"])
     sort_col = "first_seen" if order == "Newest" else "count"
     st.dataframe(templates.sort_values(sort_col, ascending=order == "Rarest").head(100), use_container_width=True)
+
+incidents_path = find("incidents")
+if incidents_path:
+    incidents = pd.read_parquet(incidents_path)
+    if not incidents.empty:
+        st.subheader("Correlated incidents")
+        st.dataframe(incidents, use_container_width=True)
+
+predictions_path = find("predictions")
+if predictions_path:
+    predictions = pd.read_parquet(predictions_path)
+    if not predictions.empty:
+        st.subheader("Failure risk predictions (next 15 min)")
+        st.dataframe(predictions, use_container_width=True)
+
+advisories_path = find("advisories")
+if advisories_path:
+    advisories = pd.read_parquet(advisories_path)
+    if not advisories.empty:
+        st.subheader("Advisor recommendations")
+        for adv in advisories.to_dict("records"):
+            with st.expander(f"{adv['incident_id']} ({adv['severity']}) — {adv['root_cause_service'] or 'unknown'}"):
+                st.write(adv["summary"])
+                st.write("Recommended actions:", list(adv["recommended_actions"]))
+                st.caption(f"Grounded: {adv['grounded']} | Cited lines: {list(adv['cited_line_nos'])}")

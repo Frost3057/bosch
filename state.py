@@ -12,4 +12,7 @@ class PipelineState(TypedDict, total=False):
     instances_path: str
     windows_path: str
     anomalies_path: str
+    incidents_path: str
+    predictions_path: str
+    advisories_path: str
     log: list[str]          # short human-readable notes from each agent
