@@ -17,6 +17,9 @@ STAGES = (
     ("instances", "04-vm-sessions.txt", "Session features used by Isolation Forest."),
     ("windows", "05-service-windows.txt", "Per-minute counts and latency percentiles."),
     ("anomalies", "06-anomalies.txt", "Alerts with detector scores, severity and evidence line numbers."),
+    ("incidents", "08-incidents.txt", "Correlated incidents with root-cause service and evidence lines."),
+    ("predictions", "09-predictions.txt", "15-minute failure risk predictions from rolling 30-minute windows."),
+    ("advisories", "10-advisories.txt", "Evidence-grounded incident summaries and playbook recommendations."),
 )
 
 
